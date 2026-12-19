@@ -7,3 +7,24 @@ FusedGatedInjectGroupRmsNorm 性能自验证日志
 # 命令：python tests/bench_fused_gated_inject_group_rms_norm.py --package-dir <测试用例包> --warmup 20 --iters 100 --out perf_report.json
 # 口径：ASCEND_RT_VISIBLE_DEVICES=0；msprof/profiler kernel_details.csv Device Duration(us)
 # 门槛：vs torch_npu 逐例>=4.5x / 均值>=6.0x；vs vllm-ascend 逐例>=1.50x / 均值>=1.80x
+
+==================== 2026-12-19 C轮回填（自研 kernel A3 实测） ====================
+口径：ASCEND_RT_VISIBLE_DEVICES=0 单卡独占；msprof / torch_npu.profiler kernel_details.csv Device Duration(us) 均值；warmup=15，iters=30；源文件 bench_ours.json（4258 B）、perf_report.json（5752 B）
+结论：16/16 出数；n_pass=0（0/16 达标）。vs torch_npu 均值 3.445x（2.599–4.217x，门限逐例>=4.5x 且均值>=6.0x）；vs vllm-ascend 均值 0.935x（0.673–1.067x，门限逐例>=1.50x 且均值>=1.80x）。照实记「未达」。
+
+prefill_t256_h4_g2560 | bfloat16 | ours 41.74 us | vs torch_npu 4.217x 未达 | vs vllm-ascend 1.067x 未达 | 同机 torch_npu 147.28 us
+prefill_t512_h4_g2560 | bfloat16 | ours 72.01 us | vs torch_npu 3.140x 未达 | vs vllm-ascend 0.962x 未达 | 同机 torch_npu 195.22 us
+prefill_t1024_h4_g2560 | bfloat16 | ours 138.34 us | vs torch_npu 3.218x 未达 | vs vllm-ascend 0.969x 未达 | 同机 torch_npu 264.73 us
+prefill_t2048_h4_g2560 | bfloat16 | ours 264.43 us | vs torch_npu 3.485x 未达 | vs vllm-ascend 0.976x 未达 | 同机 torch_npu 555.31 us
+prefill_t3072_h4_g2560 | bfloat16 | ours 443.31 us | vs torch_npu 3.712x 未达 | vs vllm-ascend 0.940x 未达 | 同机 torch_npu 951.42 us
+prefill_t4096_h4_g2560 | bfloat16 | ours 608.51 us | vs torch_npu 4.034x 未达 | vs vllm-ascend 0.959x 未达 | 同机 torch_npu 1411.28 us
+stream2_t512_g2560 | bfloat16 | ours 40.69 us | vs torch_npu 4.089x 未达 | vs vllm-ascend 0.948x 未达 | 同机 torch_npu 153.56 us
+stream2_t2048_g2560 | bfloat16 | ours 140.92 us | vs torch_npu 2.599x 未达 | vs vllm-ascend 0.981x 未达 | 同机 torch_npu 271.35 us
+stream8_t256_g2560 | bfloat16 | ours 76.32 us | vs torch_npu 2.857x 未达 | vs vllm-ascend 0.971x 未达 | 同机 torch_npu 210.98 us
+stream8_t1024_g2560 | bfloat16 | ours 264.12 us | vs torch_npu 2.718x 未达 | vs vllm-ascend 0.987x 未达 | 同机 torch_npu 534.01 us
+dim3072_t1024_h4 | bfloat16 | ours 151.75 us | vs torch_npu 2.986x 未达 | vs vllm-ascend 0.886x 未达 | 同机 torch_npu 294.08 us
+dim3584_t1024_h4 | bfloat16 | ours 166.14 us | vs torch_npu 3.652x 未达 | vs vllm-ascend 0.814x 未达 | 同机 torch_npu 349.07 us
+dim4096_t1024_h4 | bfloat16 | ours 180.67 us | vs torch_npu 3.872x 未达 | vs vllm-ascend 0.673x 未达 | 同机 torch_npu 394.35 us
+dim5120_t512_h4 | bfloat16 | ours 109.64 us | vs torch_npu 3.948x 未达 | vs vllm-ascend 0.947x 未达 | 同机 torch_npu 315.74 us
+fp16_t512_h4_g2560 | float16 | ours 71.18 us | vs torch_npu 3.208x 未达 | vs vllm-ascend 0.933x 未达 | 同机 torch_npu 191.08 us
+fp16_t2048_h4_g2560 | float16 | ours 260.09 us | vs torch_npu 3.384x 未达 | vs vllm-ascend 0.947x 未达 | 同机 torch_npu 523.88 us

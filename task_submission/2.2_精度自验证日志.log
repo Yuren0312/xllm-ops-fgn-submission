@@ -13,3 +13,79 @@ FusedGatedInjectGroupRmsNorm 精度自验证日志
 【回填口径限定】设备侧参考路径精度自检 66/66 PASS（本轮 10:38:43–10:39:01 host 595025ab722b 10.4s；非自研 kernel 实测）。
 参考命令：FGIGN_PACKAGE=<测试用例包> python -m pytest -q tests/test_fused_gated_inject_group_rms_norm.py -s（期望 66 passed；判定：normed / residual_out 混合容差 §3.2）
 说明：自研 kernel 精度实测尚未完成，待开卡重编首测后另记；性能（3.2）与内存（4.2）未跑。
+
+==================== 2026-12-19 C轮回填（自研 kernel A3 实测） ====================
+结论：66/66 PASS，0 FAIL（verify_066.json 32269 B，sha256前16=e0d25595bb1b5ea8；run_ok 66/66，VERIFY_EXIT=0）
+kernel：新核三 .o sha256前16 f8a14031f2938b87 / 68155aafe20f9e4a / f0c36f3d7a87afe4（编译 04:58:34 UTC，装 vendor 04:58:36 UTC）
+改码源：pair.h sha256前16 abf73d220b4fa600，base.h sha256前16 c02228408813b658
+命令：verify_against_golden.py（run66v）逐例比对 golden，判定 normed 与 residual_out 均需匹配
+重跑稳定性：[55] 非对齐尾例连续四遍（fix55_u/v/w/x）全 PASS、逐位 EXACT：normed matched 1.0 / max_abs 0.0，residual_out matched 1.0 / max_abs 0.0
+前情：h 轮 54/66（12 例非对齐尾例 normed 超差）；t 轮新核修复后全 66 过。
+
+逐例（用例｜dtype｜normed: pass/matched/max_abs/limit｜residual_out: pass/matched/max_abs/limit）：
+prefill_t256_h4_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 4.0
+prefill_t512_h4_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+prefill_t1024_h4_g2560 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+prefill_t2048_h4_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+prefill_t3072_h4_g2560 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+prefill_t4096_h4_g2560 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+stream2_t512_g2560 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+stream2_t2048_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+stream8_t256_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+stream8_t1024_g2560 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+dim3072_t1024_h4 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+dim3584_t1024_h4 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+dim4096_t1024_h4 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+dim5120_t512_h4 | bfloat16 | normed PASS 1.000000 3.125000e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 4.0
+fp16_t512_h4_g2560 | float16 | normed PASS 1.000000 3.906250e-03 limit 0.25 | residual PASS 1.000000 1.953125e-03 limit 0.25
+fp16_t2048_h4_g2560 | float16 | normed PASS 1.000000 3.906250e-03 limit 0.25 | residual PASS 1.000000 3.906250e-03 limit 0.25
+random_00 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_01 | float32 | normed PASS 1.000000 7.152557e-07 limit 0.01 | residual PASS 1.000000 4.768372e-07 limit 0.01
+random_02 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 0.5 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_03 | float16 | normed PASS 1.000000 3.906250e-03 limit 0.25 | residual PASS 1.000000 1.953125e-03 limit 0.25
+random_04 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_05 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_06 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 4.768372e-07 limit 0.01
+random_07 | float16 | normed PASS 1.000000 4.882812e-04 limit 0.125 | residual PASS 1.000000 9.765625e-04 limit 0.25
+random_08 | float16 | normed PASS 1.000000 0.000000e+00 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.125
+random_09 | float32 | normed PASS 1.000000 4.768372e-07 limit 0.01 | residual PASS 1.000000 4.768372e-07 limit 0.01
+random_10 | bfloat16 | normed PASS 1.000000 3.906250e-03 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_11 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 1.0
+random_12 | float16 | normed PASS 1.000000 1.953125e-03 limit 0.25 | residual PASS 1.000000 0.000000e+00 limit 0.25
+random_13 | float32 | normed PASS 1.000000 1.907349e-06 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+random_14 | bfloat16 | normed PASS 1.000000 3.906250e-03 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_15 | float16 | normed PASS 1.000000 3.906250e-03 limit 0.25 | residual PASS 1.000000 1.953125e-03 limit 0.25
+random_16 | float32 | normed PASS 1.000000 1.907349e-06 limit 0.01 | residual PASS 1.000000 1.907349e-06 limit 0.01
+random_17 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_18 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+random_19 | float16 | normed PASS 1.000000 1.953125e-03 limit 0.125 | residual PASS 1.000000 1.953125e-03 limit 0.25
+random_20 | float16 | normed PASS 1.000000 3.906250e-03 limit 0.25 | residual PASS 1.000000 9.765625e-04 limit 0.25
+random_21 | bfloat16 | normed PASS 1.000000 7.812500e-03 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_22 | float16 | normed PASS 1.000000 1.525879e-05 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.25
+random_23 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_24 | float16 | normed PASS 1.000000 0.000000e+00 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.125
+random_25 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 0.5 | residual PASS 1.000000 0.000000e+00 limit 1.0
+random_26 | bfloat16 | normed PASS 1.000000 4.882812e-04 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 1.0
+random_27 | bfloat16 | normed PASS 1.000000 1.953125e-03 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_28 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+random_29 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_30 | bfloat16 | normed PASS 1.000000 7.812500e-03 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_31 | float16 | normed PASS 1.000000 0.000000e+00 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.125
+random_32 | bfloat16 | normed PASS 1.000000 1.562500e-02 limit 2.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_33 | float32 | normed PASS 1.000000 1.907349e-06 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+random_34 | float16 | normed PASS 1.000000 1.953125e-03 limit 0.25 | residual PASS 1.000000 1.953125e-03 limit 0.25
+random_35 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+random_36 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 0.5 | residual PASS 1.000000 0.000000e+00 limit 1.0
+random_37 | float16 | normed PASS 1.000000 1.953125e-03 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.125
+comb_bfloat16_g1_unaligned_tail_s7 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+comb_bfloat16_g0_wide_d_8192_s7 | bfloat16 | normed PASS 1.000000 7.812500e-03 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 2.0
+comb_bfloat16_g1_single_tok_s1_s7 | bfloat16 | normed PASS 1.000000 0.000000e+00 limit 1.0 | residual PASS 1.000000 0.000000e+00 limit 1.0
+comb_bfloat16_g0_rank3_s8_near0_s7 | bfloat16 | normed PASS 1.000000 9.765625e-04 limit 0.25 | residual PASS 1.000000 0.000000e+00 limit 0.1
+comb_float16_g1_unaligned_tail_s7 | float16 | normed PASS 1.000000 4.882812e-04 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.25
+comb_float16_g0_wide_d_8192_s7 | float16 | normed PASS 1.000000 9.765625e-04 limit 0.125 | residual PASS 1.000000 1.953125e-03 limit 0.25
+comb_float16_g1_single_tok_s1_s7 | float16 | normed PASS 1.000000 0.000000e+00 limit 0.125 | residual PASS 1.000000 0.000000e+00 limit 0.125
+comb_float16_g0_rank3_s8_near0_s7 | float16 | normed PASS 1.000000 2.441406e-04 limit 0.05 | residual PASS 1.000000 0.000000e+00 limit 0.05
+comb_float32_g1_unaligned_tail_s7 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+comb_float32_g0_wide_d_8192_s7 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 9.536743e-07 limit 0.01
+comb_float32_g1_single_tok_s1_s7 | float32 | normed PASS 1.000000 9.536743e-07 limit 0.01 | residual PASS 1.000000 4.768372e-07 limit 0.01
+comb_float32_g0_rank3_s8_near0_s7 | float32 | normed PASS 1.000000 1.192093e-07 limit 0.01 | residual PASS 1.000000 0.000000e+00 limit 0.01

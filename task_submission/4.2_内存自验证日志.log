@@ -9,3 +9,33 @@ FusedGatedInjectGroupRmsNorm 内存自验证日志
 == 待 A3 实测（预留） ==
 # aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize 返回 *workspaceSize = ? (期望 0)
 # profiler memory 统计 / torch_npu 标杆对比
+
+
+==================== 2026-12-19 C轮回填（更正版：ACLNN 实测 512 B，非 0） ====================
+一、主证：ACLNN 直调探针（科员二写并 A3 实跑）
+原件：上机结果\20261219\mem_probe_1219\probe_aclnn_D03_20261219_051512.log（1,440 B，2026-12-19 05:15:12Z，host f6bbda2af718）
+源：/root/fusednorm_fixB/probe_d03/probe_d03.cpp sha16 e47f58a620d4fd54；libcust_opapi.so 83,888 B sha16 63b74e7070785ca4；vendor 三 .o f8a14031f2938b87 / 68155aafe20f9e4a / f0c36f3d7a87afe4
+模式 | T H G dtype | GETWS_RC | WORKSPACESIZE_ACLNN | 启动
+wsmain | 64 4 2560 float32 add=1 | 0 | 512 | WS_MALLOC_ERR=0 WS_BYTES=512 LAUNCH_RC=0 SYNC_ERR=0
+tail195_bf16 | 17 4 195 bfloat16 | 0 | 512 | LAUNCH_RC=0 SYNC_ERR=0
+wide8192_bf16 | 8 2 8192 bfloat16 | 0 | 512 | LAUNCH_RC=0 SYNC_ERR=0
+tiny_fp16 | 1 1 64 float16 add=0 | 0 | 512 | LAUNCH_RC=0 SYNC_ERR=0
+empty_bf16 | 0 4 256 bfloat16 | 0 | 0 | executor=null（空 tensor 短路）
+结论：非空输入 GetWorkspaceSize 返回 512 B，非 0；仅空张量返回 0。非零但恒定（G=195/2560/8192、T=1/64 均 512），不随规模增长。
+
+二、源码字面（与运行时不一致，照实记录）
+aclnn_fused_gated_inject_group_rms_norm.cpp L152/L207：*workspaceSize = 0;
+fused_gated_inject_group_rms_norm_tiling.cpp L260/L317：workspaces[0] = 0;
+说明：源码意图为用户侧零 workspace，但经两段式框架（executor/ViewCopy）实际返回 512 B，属 CANN 两段式接口恒定开销量级；以运行时实测为报告口径。
+
+三、旁证：torch.npu allocator 探针 mem_ws_probe.json（977 B，05:13:59Z，4 例）
+comb_bfloat16_g1_unaligned_tail_s7：delta 53248 − outputs 53040 = 额外 208 B
+prefill_t256_h4_g2560：10486784 − 10485760 = 1,024 B
+prefill_t4096_h4_g2560：167773184 − 167772160 = 1,024 B
+comb_float32_g1_unaligned_tail_s7：106496 − 106080 = 416 B
+（含 512 B workspace ＋ 输出对齐；与主证不矛盾。）
+
+四、判词（照实）
+- 内存 workspace：实测 512 B 非 0，恒定 ≤512 B，不随规模增长 → 4.1「内存是否通过」列照实写「不通过（实测 512 B 非 0）」。
+- 作废：13:19/13:24 件「workspaceSize=0 成立」判词（副科长 13:30 自纠更正件作废）；本处 13:22 曾按 0 回填，13:25 已按 512 B 更正重填。
+- 未测项：torch_npu 标杆内存未测，4.1 该列照实标「本轮未测」。
