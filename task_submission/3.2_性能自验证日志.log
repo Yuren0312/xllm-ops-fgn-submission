@@ -1,0 +1,9 @@
+FusedGatedInjectGroupRmsNorm 性能自验证日志
+生成日期：2026-12-18｜状态更新：2026-12-19（R-06 环境句与状态整改）
+环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）
+状态：待 A3 实测（性能未跑；3.1 实测列未回填）
+
+== 待 A3 实测（预留） ==
+# 命令：python tests/bench_fused_gated_inject_group_rms_norm.py --package-dir <测试用例包> --warmup 20 --iters 100 --out perf_report.json
+# 口径：ASCEND_RT_VISIBLE_DEVICES=0；msprof/profiler kernel_details.csv Device Duration(us)
+# 门槛：vs torch_npu 逐例>=4.5x / 均值>=6.0x；vs vllm-ascend 逐例>=1.50x / 均值>=1.80x

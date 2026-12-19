@@ -1,0 +1,15 @@
+FusedGatedInjectGroupRmsNorm 精度自验证日志
+生成日期：2026-12-18｜状态更新：2026-12-19（R-06 环境句与状态整改）
+环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）
+
+== 已完成的 CPU 先行验证 ==
+[1] inputs 生成：python generate_data.py --suite all --output-dir inputs --overwrite -> 66 用例，266 文件 770,024,965 B
+[2] golden 生成：python make_golden.py --package-dir . -> 133 文件 1,219,697,129 B
+[3] CPU 数值契约预验：python verify_cpu.py -> 66/66 PASS（明细 cpu_verify_report.json，日志 cpu_verify.log）
+[4] CPU golden 自洽：pytest test_fused_gated_inject_group_rms_norm.py -> 3 passed（3 条最小用例逐 bit 一致），66 skipped（无 NPU）
+
+== A3 精度实测状态 ==
+已完成：A3 回填 20261218，2.1 精度自验证报告 396 格已回填，66/66 PASS（verify_report.json）。
+【回填口径限定】设备侧参考路径精度自检 66/66 PASS（本轮 10:38:43–10:39:01 host 595025ab722b 10.4s；非自研 kernel 实测）。
+参考命令：FGIGN_PACKAGE=<测试用例包> python -m pytest -q tests/test_fused_gated_inject_group_rms_norm.py -s（期望 66 passed；判定：normed / residual_out 混合容差 §3.2）
+说明：自研 kernel 精度实测尚未完成，待开卡重编首测后另记；性能（3.2）与内存（4.2）未跑。
