@@ -8,7 +8,7 @@ FusedGatedInjectGroupRmsNorm 精度自验证日志
 [3] CPU 数值契约预验：python verify_cpu.py -> 66/66 PASS（明细 cpu_verify_report.json，日志 cpu_verify.log）
 [4] CPU golden 自洽：pytest test_fused_gated_inject_group_rms_norm.py -> 3 passed（3 条最小用例逐 bit 一致），66 skipped（无 NPU）
 
-== A3 精度实测状态 ==
+== A3 精度实测状态 == 【历史·D-03 前态，已由下方 2026-12-19 C轮回填取代】
 已完成：A3 回填 20261218，2.1 精度自验证报告 396 格已回填，66/66 PASS（verify_report.json）。
 【回填口径限定】设备侧参考路径精度自检 66/66 PASS（本轮 10:38:43–10:39:01 host 595025ab722b 10.4s；非自研 kernel 实测）。
 参考命令：FGIGN_PACKAGE=<测试用例包> python -m pytest -q tests/test_fused_gated_inject_group_rms_norm.py -s（期望 66 passed；判定：normed / residual_out 混合容差 §3.2）
@@ -18,7 +18,7 @@ FusedGatedInjectGroupRmsNorm 精度自验证日志
 结论：66/66 PASS，0 FAIL（verify_066.json 32269 B，sha256前16=e0d25595bb1b5ea8；run_ok 66/66，VERIFY_EXIT=0）
 kernel：新核三 .o sha256前16 f8a14031f2938b87 / 68155aafe20f9e4a / f0c36f3d7a87afe4（编译 04:58:34 UTC，装 vendor 04:58:36 UTC）
 改码源：pair.h sha256前16 abf73d220b4fa600，base.h sha256前16 c02228408813b658
-命令：verify_against_golden.py（run66v）逐例比对 golden，判定 normed 与 residual_out 均需匹配
+命令：verify_against_golden.py（run66A3/results）逐例比对 golden，判定 normed 与 residual_out 均需匹配
 重跑稳定性：[55] 非对齐尾例连续四遍（fix55_u/v/w/x）全 PASS、逐位 EXACT：normed matched 1.0 / max_abs 0.0，residual_out matched 1.0 / max_abs 0.0
 前情：h 轮 54/66（12 例非对齐尾例 normed 超差）；t 轮新核修复后全 66 过。
 

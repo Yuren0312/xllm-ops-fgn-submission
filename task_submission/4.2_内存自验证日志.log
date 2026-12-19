@@ -1,12 +1,10 @@
 FusedGatedInjectGroupRmsNorm 内存自验证日志
 生成日期：2026-12-18｜状态更新：2026-12-19（R-06 环境句与状态整改）
-环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）
-状态：待 A3 实测（内存未跑；4.1 实测列未回填）
-
-== 设计值 ==
+环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）【前态记录；C 轮实测 host f6bbda2af718】
+== 设计值 == 【历史·D-03 前态，已由下方 C轮回填取代】
 用户 HBM workspace：0 字节（kernel 不使用 workspace；中间量全在 UB；SPLIT_D 两遍重读输入）
 
-== 待 A3 实测（预留） ==
+== 待 A3 实测（预留） == 【历史·D-03 前态，已由下方 C轮回填取代】
 # aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize 返回 *workspaceSize = ? (期望 0)
 # profiler memory 统计 / torch_npu 标杆对比
 
