@@ -1,29 +1,129 @@
-FusedGatedInjectGroupRmsNorm 性能自验证日志
-生成日期：2026-12-18｜状态更新：2026-12-19（R-06 环境句与状态整改）
-环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）
+# =====================================================================
+# 终版回填 2026-12-22 · D-03 R13-S6 终态（性能自验证日志）
+# 主窗 D05_r13_S6｜host 22d458b6e46c｜2026-12-22T03:19:56Z—03:21:41Z（elapsed 105s）
+# 交付头：main.h 3d8783d3961526cf；三 .o 0bb71a6909139612 / 84211fd0ae107c1d / 9e018f2b554c6947
+# 以下为原始日志原文（bench.log，15,888 B，sha16 49b94a9882aabfa5）
+# 上一版 R11-A 日志存档：版本_D05\换版备份_R11A_改前_20261222_1710\task_submission\3.2_性能自验证日志.log
+# =====================================================================
+[W1222 03:20:36.855704490 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[2026-12-22 03:20:36] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:36] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:36] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:37] [INFO] [20802] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t256_h4_g2560/22d458b6e46c_20697_20261222032036922_ascend_pt
+|/-[2026-12-22 03:20:39] [INFO] [20811] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017434
+\[2026-12-22 03:20:40] [INFO] [20802] profiler.py: All profiling data parsed in a total time of 0:00:03.109808
+[1/16] prefill_t256_h4_g2560 ours: avg_device_us=21.18 via kernel_details.csv
+[2026-12-22 03:20:41] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:41] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:41] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:42] [INFO] [20959] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t512_h4_g2560/22d458b6e46c_20697_20261222032041683_ascend_pt
+|/-[2026-12-22 03:20:44] [INFO] [20968] profiler.py: CANN profiling data parsed in a total time of 0:00:02.038041
+[2026-12-22 03:20:45] [INFO] [20959] profiler.py: All profiling data parsed in a total time of 0:00:02.998748
+[2/16] prefill_t512_h4_g2560 ours: avg_device_us=33.58 via kernel_details.csv
+[2026-12-22 03:20:45] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:45] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:45] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:46] [INFO] [21116] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t1024_h4_g2560/22d458b6e46c_20697_20261222032045399_ascend_pt
+|/-[2026-12-22 03:20:48] [INFO] [21125] profiler.py: CANN profiling data parsed in a total time of 0:00:02.019445
+\[2026-12-22 03:20:49] [INFO] [21116] profiler.py: All profiling data parsed in a total time of 0:00:03.158880
+[3/16] prefill_t1024_h4_g2560 ours: avg_device_us=59.87 via kernel_details.csv
+[2026-12-22 03:20:50] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:50] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:50] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:50] [INFO] [21273] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t2048_h4_g2560/22d458b6e46c_20697_20261222032050161_ascend_pt
+|/-[2026-12-22 03:20:52] [INFO] [21282] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017563
+[2026-12-22 03:20:53] [INFO] [21273] profiler.py: All profiling data parsed in a total time of 0:00:03.009074
+[4/16] prefill_t2048_h4_g2560 ours: avg_device_us=109.71 via kernel_details.csv
+[2026-12-22 03:20:53] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:53] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:53] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:54] [INFO] [21430] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t3072_h4_g2560/22d458b6e46c_20697_20261222032053922_ascend_pt
+|/-[2026-12-22 03:20:56] [INFO] [21439] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017921
+[2026-12-22 03:20:57] [INFO] [21430] profiler.py: All profiling data parsed in a total time of 0:00:03.002297
+[5/16] prefill_t3072_h4_g2560 ours: avg_device_us=160.4 via kernel_details.csv
+[2026-12-22 03:20:57] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:57] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:20:57] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:20:58] [INFO] [21587] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/prefill_t4096_h4_g2560/22d458b6e46c_20697_20261222032057656_ascend_pt
+|/-[2026-12-22 03:21:00] [INFO] [21596] profiler.py: CANN profiling data parsed in a total time of 0:00:02.038283
+[2026-12-22 03:21:01] [INFO] [21587] profiler.py: All profiling data parsed in a total time of 0:00:03.023071
+[6/16] prefill_t4096_h4_g2560 ours: avg_device_us=250.03 via kernel_details.csv
+[2026-12-22 03:21:01] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:01] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:01] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:02] [INFO] [21754] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/stream2_t512_g2560/22d458b6e46c_20697_20261222032101373_ascend_pt
+|/-[2026-12-22 03:21:04] [INFO] [21763] profiler.py: CANN profiling data parsed in a total time of 0:00:02.018070
+[2026-12-22 03:21:05] [INFO] [21754] profiler.py: All profiling data parsed in a total time of 0:00:03.024395
+[7/16] stream2_t512_g2560 ours: avg_device_us=21.23 via kernel_details.csv
+[2026-12-22 03:21:05] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:05] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:05] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:05] [INFO] [21911] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/stream2_t2048_g2560/22d458b6e46c_20697_20261222032105121_ascend_pt
+|/-[2026-12-22 03:21:07] [INFO] [21920] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017665
+[2026-12-22 03:21:08] [INFO] [21911] profiler.py: All profiling data parsed in a total time of 0:00:02.999870
+[8/16] stream2_t2048_g2560 ours: avg_device_us=62.81 via kernel_details.csv
+[2026-12-22 03:21:08] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:08] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:08] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:09] [INFO] [22077] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/stream8_t256_g2560/22d458b6e46c_20697_20261222032108832_ascend_pt
+|/-[2026-12-22 03:21:11] [INFO] [22086] profiler.py: CANN profiling data parsed in a total time of 0:00:02.038458
+[2026-12-22 03:21:12] [INFO] [22077] profiler.py: All profiling data parsed in a total time of 0:00:03.023736
+[9/16] stream8_t256_g2560 ours: avg_device_us=34.64 via kernel_details.csv
+[2026-12-22 03:21:12] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:12] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:12] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:13] [INFO] [22234] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/stream8_t1024_g2560/22d458b6e46c_20697_20261222032112573_ascend_pt
+|/-[2026-12-22 03:21:15] [INFO] [22243] profiler.py: CANN profiling data parsed in a total time of 0:00:02.018530
+[2026-12-22 03:21:16] [INFO] [22234] profiler.py: All profiling data parsed in a total time of 0:00:03.031241
+[10/16] stream8_t1024_g2560 ours: avg_device_us=107.96 via kernel_details.csv
+[2026-12-22 03:21:16] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:16] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:16] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:16] [INFO] [22393] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/dim3072_t1024_h4/22d458b6e46c_20697_20261222032116296_ascend_pt
+|/-[2026-12-22 03:21:19] [INFO] [22402] profiler.py: CANN profiling data parsed in a total time of 0:00:02.018920
+[2026-12-22 03:21:19] [INFO] [22393] profiler.py: All profiling data parsed in a total time of 0:00:03.043631
+[11/16] dim3072_t1024_h4 ours: avg_device_us=64.3 via kernel_details.csv
+[2026-12-22 03:21:20] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:20] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:20] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:20] [INFO] [22550] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/dim3584_t1024_h4/22d458b6e46c_20697_20261222032120007_ascend_pt
+|/-[2026-12-22 03:21:22] [INFO] [22559] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017941
+[2026-12-22 03:21:23] [INFO] [22550] profiler.py: All profiling data parsed in a total time of 0:00:03.014601
+[12/16] dim3584_t1024_h4 ours: avg_device_us=69.5 via kernel_details.csv
+[2026-12-22 03:21:23] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:23] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:23] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:24] [INFO] [22707] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/dim4096_t1024_h4/22d458b6e46c_20697_20261222032123726_ascend_pt
+|/-[2026-12-22 03:21:26] [INFO] [22716] profiler.py: CANN profiling data parsed in a total time of 0:00:02.038100
+[2026-12-22 03:21:27] [INFO] [22707] profiler.py: All profiling data parsed in a total time of 0:00:03.016131
+[13/16] dim4096_t1024_h4 ours: avg_device_us=74.16 via kernel_details.csv
+[2026-12-22 03:21:27] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:27] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:27] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:28] [INFO] [22864] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/dim5120_t512_h4/22d458b6e46c_20697_20261222032127446_ascend_pt
+|/-[2026-12-22 03:21:30] [INFO] [22873] profiler.py: CANN profiling data parsed in a total time of 0:00:02.039941
+[2026-12-22 03:21:31] [INFO] [22864] profiler.py: All profiling data parsed in a total time of 0:00:03.000436
+[14/16] dim5120_t512_h4 ours: avg_device_us=54.83 via kernel_details.csv
+[2026-12-22 03:21:31] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:31] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:31] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:31] [INFO] [23021] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/fp16_t512_h4_g2560/22d458b6e46c_20697_20261222032131154_ascend_pt
+|/-[2026-12-22 03:21:33] [INFO] [23030] profiler.py: CANN profiling data parsed in a total time of 0:00:02.018046
+[2026-12-22 03:21:34] [INFO] [23021] profiler.py: All profiling data parsed in a total time of 0:00:02.998916
+[15/16] fp16_t512_h4_g2560 ours: avg_device_us=33.53 via kernel_details.csv
+[2026-12-22 03:21:34] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:34] [WARNING] [20697] profiler.py: Please use level1 or level2 if you want to collect aic metrics, reset aic metrics to None!
+[2026-12-22 03:21:34] [WARNING] [20697] profiler.py: Incorrect schedule: Stop profiler while current state is RECORD which may result in incomplete parsed data.
+[2026-12-22 03:21:35] [INFO] [23178] profiler.py: Start parsing profiling data in sync mode at: /workspace/fusednorm_runs/D05_r13_S6/bench/prof/ours/fp16_t2048_h4_g2560/22d458b6e46c_20697_20261222032134871_ascend_pt
+|/-[2026-12-22 03:21:37] [INFO] [23187] profiler.py: CANN profiling data parsed in a total time of 0:00:02.017578
+[2026-12-22 03:21:38] [INFO] [23178] profiler.py: All profiling data parsed in a total time of 0:00:02.994761
+[16/16] fp16_t2048_h4_g2560 ours: avg_device_us=109.91 via kernel_details.csv
+wrote /workspace/fusednorm_runs/D05_r13_S6/bench/bench_ours.json cases=16
+wrote /workspace/fusednorm_runs/D05_r13_S6/bench/perf_report.json  n=16 n_pass=16 mean_vs_torch=7.843 mean_vs_vllm=2.128
 
-== 待 A3 实测（预留） == 【历史·D-03 前态，已由下方 2026-12-19 C轮回填取代】
-# 命令：python tests/bench_fused_gated_inject_group_rms_norm.py --package-dir <测试用例包> --warmup 20 --iters 100 --out perf_report.json
-# 口径：ASCEND_RT_VISIBLE_DEVICES=0；msprof/profiler kernel_details.csv Device Duration(us)
-# 门槛：vs torch_npu 逐例>=4.5x / 均值>=6.0x；vs vllm-ascend 逐例>=1.50x / 均值>=1.80x
 
-==================== 2026-12-19 C轮回填（自研 kernel A3 实测） ====================
-口径：ASCEND_RT_VISIBLE_DEVICES=0 单卡独占；msprof / torch_npu.profiler kernel_details.csv Device Duration(us) 均值；warmup=15，iters=30；源文件 bench_ours.json（4258 B）、perf_report.json（5752 B）
-结论：16/16 出数；n_pass=0（0/16 达标）。vs torch_npu 均值 3.445x（2.599–4.217x，门限逐例>=4.5x 且均值>=6.0x）；vs vllm-ascend 均值 0.935x（0.673–1.067x，门限逐例>=1.50x 且均值>=1.80x）。照实记「未达」。
-
-prefill_t256_h4_g2560 | bfloat16 | ours 41.74 us | vs torch_npu 4.217x 未达 | vs vllm-ascend 1.067x 未达 | 同机 torch_npu 147.28 us
-prefill_t512_h4_g2560 | bfloat16 | ours 72.01 us | vs torch_npu 3.140x 未达 | vs vllm-ascend 0.962x 未达 | 同机 torch_npu 195.22 us
-prefill_t1024_h4_g2560 | bfloat16 | ours 138.34 us | vs torch_npu 3.218x 未达 | vs vllm-ascend 0.969x 未达 | 同机 torch_npu 264.73 us
-prefill_t2048_h4_g2560 | bfloat16 | ours 264.43 us | vs torch_npu 3.485x 未达 | vs vllm-ascend 0.976x 未达 | 同机 torch_npu 555.31 us
-prefill_t3072_h4_g2560 | bfloat16 | ours 443.31 us | vs torch_npu 3.712x 未达 | vs vllm-ascend 0.940x 未达 | 同机 torch_npu 951.42 us
-prefill_t4096_h4_g2560 | bfloat16 | ours 608.51 us | vs torch_npu 4.034x 未达 | vs vllm-ascend 0.959x 未达 | 同机 torch_npu 1411.28 us
-stream2_t512_g2560 | bfloat16 | ours 40.69 us | vs torch_npu 4.089x 未达 | vs vllm-ascend 0.948x 未达 | 同机 torch_npu 153.56 us
-stream2_t2048_g2560 | bfloat16 | ours 140.92 us | vs torch_npu 2.599x 未达 | vs vllm-ascend 0.981x 未达 | 同机 torch_npu 271.35 us
-stream8_t256_g2560 | bfloat16 | ours 76.32 us | vs torch_npu 2.857x 未达 | vs vllm-ascend 0.971x 未达 | 同机 torch_npu 210.98 us
-stream8_t1024_g2560 | bfloat16 | ours 264.12 us | vs torch_npu 2.718x 未达 | vs vllm-ascend 0.987x 未达 | 同机 torch_npu 534.01 us
-dim3072_t1024_h4 | bfloat16 | ours 151.75 us | vs torch_npu 2.986x 未达 | vs vllm-ascend 0.886x 未达 | 同机 torch_npu 294.08 us
-dim3584_t1024_h4 | bfloat16 | ours 166.14 us | vs torch_npu 3.652x 未达 | vs vllm-ascend 0.814x 未达 | 同机 torch_npu 349.07 us
-dim4096_t1024_h4 | bfloat16 | ours 180.67 us | vs torch_npu 3.872x 未达 | vs vllm-ascend 0.673x 未达 | 同机 torch_npu 394.35 us
-dim5120_t512_h4 | bfloat16 | ours 109.64 us | vs torch_npu 3.948x 未达 | vs vllm-ascend 0.947x 未达 | 同机 torch_npu 315.74 us
-fp16_t512_h4_g2560 | float16 | ours 71.18 us | vs torch_npu 3.208x 未达 | vs vllm-ascend 0.933x 未达 | 同机 torch_npu 191.08 us
-fp16_t2048_h4_g2560 | float16 | ours 260.09 us | vs torch_npu 3.384x 未达 | vs vllm-ascend 0.947x 未达 | 同机 torch_npu 523.88 us
+===== 判读（S6 终态，2026-12-22）=====
+perf_report.json（S6 主窗）sha16 689c53329cc5f5bf：n=16 n_pass=16/16；mean_vs_torch_npu=7.843（min 5.832）；mean_vs_vllm_ascend=2.128（min 1.640）
+确认复测 4 跑（同二进制同口径；均 16/16 PASS）：S6R R1 384647a7e5b092c7（7.841/2.127，min 5.841/1.639）；S6R R2 b5275d332f2ade29（7.851/2.130，min 5.831/1.643）；S6V R1 9ae401a8f833dbae（7.840/2.127，min 5.839/1.640）；S6V R2 227ac362bc6b6fa8（7.845/2.128，min 5.822/1.639）
+dim4096_t1024_h4 五跑：74.16（S6）／74.22（S6R R1）／74.04（S6R R2）／74.19（S6V R1）／74.20（S6V R2）µs
+门限：vs torch_npu 逐例>=4.5x 且均值>=6.0x；vs vllm-ascend 逐例>=1.50x 且均值>=1.80x → 本表 16/16 全过

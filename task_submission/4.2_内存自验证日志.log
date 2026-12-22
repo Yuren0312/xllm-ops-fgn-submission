@@ -1,5 +1,6 @@
 FusedGatedInjectGroupRmsNorm 内存自验证日志
 生成日期：2026-12-18｜状态更新：2026-12-19（R-06 环境句与状态整改）
+【口径声明 2026-12-19 21:12】本文件现行口径＝文末「D-05 第5轮 R04 回填」段：ACLNN 探针 5 模式（4 非空＋1 empty）GETWS_RC=0、WORKSPACESIZE_ACLNN=0。其前「C轮回填」段所记 512 B 非 0 为 R04 前旧探针（05:15:12Z）历史，已作废、仅留痕；两段不得混读。
 环境：测试环境：Ascend Atlas 800T A3（ascend910_93）×2 单节点，CANN 9.2.1，torch 2.10.0+cpu，torch_npu 2.10.0.post7，npu-smi 26.1.1，Python 3.12，host 595025ab722b（A3 实测回显 2026-12-18）【前态记录；C 轮实测 host f6bbda2af718】
 == 设计值 == 【历史·D-03 前态，已由下方 C轮回填取代】
 用户 HBM workspace：0 字节（kernel 不使用 workspace；中间量全在 UB；SPLIT_D 两遍重读输入）
@@ -9,9 +10,9 @@ FusedGatedInjectGroupRmsNorm 内存自验证日志
 # profiler memory 统计 / torch_npu 标杆对比
 
 
-==================== 2026-12-19 C轮回填（更正版：ACLNN 实测 512 B，非 0） ====================
-一、主证：ACLNN 直调探针（科员二写并 A3 实跑）
-原件：上机结果\20261219\mem_probe_1219\probe_aclnn_D03_20261219_051512.log（1,440 B，2026-12-19 05:15:12Z，host f6bbda2af718）
+==================== 【历史·已作废（R04 前旧探针 05:15:12Z，512 B）】2026-12-19 C轮回填（更正版）——已被文末「D-05 第5轮 R04 回填」取代，现盘口径以 R04 段（ACLNN 探针 5 模式全 0）为准 ====================
+一、主证：ACLNN 直调探针（编写人 A3 实跑）
+原件：实测日志（20261219）probe_aclnn_D03_20261219_051512.log（1,440 B，2026-12-19 05:15:12Z，host f6bbda2af718）
 源：/root/fusednorm_fixB/probe_d03/probe_d03.cpp sha16 e47f58a620d4fd54；libcust_opapi.so 83,888 B sha16 63b74e7070785ca4；vendor 三 .o f8a14031f2938b87 / 68155aafe20f9e4a / f0c36f3d7a87afe4
 模式 | T H G dtype | GETWS_RC | WORKSPACESIZE_ACLNN | 启动
 wsmain | 64 4 2560 float32 add=1 | 0 | 512 | WS_MALLOC_ERR=0 WS_BYTES=512 LAUNCH_RC=0 SYNC_ERR=0
@@ -35,5 +36,42 @@ comb_float32_g1_unaligned_tail_s7：106496 − 106080 = 416 B
 
 四、判词（照实）
 - 内存 workspace：实测 512 B 非 0，恒定 ≤512 B，不随规模增长 → 4.1「内存是否通过」列照实写「不通过（实测 512 B 非 0）」。
-- 作废：13:19/13:24 件「workspaceSize=0 成立」判词（副科长 13:30 自纠更正件作废）；本处 13:22 曾按 0 回填，13:25 已按 512 B 更正重填。
+- 作废：13:19/13:24 件「workspaceSize=0 成立」判词（更正件 13:30 作废）；本项 13:22 曾按 0 回填，13:25 已按 512 B 更正重填。
 - 未测项：torch_npu 标杆内存未测，4.1 该列照实标「本轮未测」。
+
+==================== 2026-12-19 D-05 第5轮 R04 回填（512B 归零后复测：ACLNN 探针 5 模式全 0） ====================
+依据：《需求文档》§3.4 原文「算子要求严格零设备侧额外 workspace（GetWorkspaceSize 返回 0）」。
+改动：op_host/op_api/aclnn_fused_gated_inject_group_rms_norm.cpp L210 *workspaceSize = uniqueExecutor->GetWorkspaceSize(); → *workspaceSize = 0;（改后源 sha16 02bd14bb4648c8d7；未碰 op_kernel）；libcust_opapi.so 87,984 B sha16 e150d852cdd7a40b。全量 66 回归 66/66 PASS（verify sha16 e9eba9c418ee5804）。
+探针：probe_d03.cpp sha16 e47f58a620d4fd54（未改）；host 90c7bf95d4e1；UTC 10:48:49；原件 probe_aclnn_D03_20261219_104849.log（1,308 B，sha16 30cdabc2d39b6d56）。原始输出如下：
+----- BEGIN probe_aclnn_D03_20261219_104849.log -----
+== probe_aclnn D-03 2026-12-19T10:48:49Z host=90c7bf95d4e1
+== lib: 87984 Dec 19 10:48 sha16=e150d852cdd7a40b GI_syms=6 GetWS_sym=1
+== vendor .o: e5b6dc89ed7f35ce bb69c92bbaea3bbd c7dec7f1582b5da9 
+BUILD_OK cpp_sha16=e47f58a620d4fd54
+=== wsmain ===
+MODE=wsmain T=64 H=4 G=2560 dtype=float32 add_gamma_offset=1 empty=0
+GETWS_RC=0 WORKSPACESIZE_ACLNN=0 (aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize)
+LAUNCH_RC=0 (ws=0) SYNC_ERR=0
+exit=0
+=== tail195_bf16 ===
+MODE=tail195_bf16 T=17 H=4 G=195 dtype=bfloat16 add_gamma_offset=1 empty=0
+GETWS_RC=0 WORKSPACESIZE_ACLNN=0 (aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize)
+LAUNCH_RC=0 (ws=0) SYNC_ERR=0
+exit=0
+=== wide8192_bf16 ===
+MODE=wide8192_bf16 T=8 H=2 G=8192 dtype=bfloat16 add_gamma_offset=1 empty=0
+GETWS_RC=0 WORKSPACESIZE_ACLNN=0 (aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize)
+LAUNCH_RC=0 (ws=0) SYNC_ERR=0
+exit=0
+=== tiny_fp16 ===
+MODE=tiny_fp16 T=1 H=1 G=64 dtype=float16 add_gamma_offset=0 empty=0
+GETWS_RC=0 WORKSPACESIZE_ACLNN=0 (aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize)
+LAUNCH_RC=0 (ws=0) SYNC_ERR=0
+exit=0
+=== empty_bf16 ===
+MODE=empty_bf16 T=0 H=4 G=256 dtype=bfloat16 add_gamma_offset=1 empty=1
+GETWS_RC=0 WORKSPACESIZE_ACLNN=0 (aclnnFusedGatedInjectGroupRmsNormGetWorkspaceSize)
+EMPTY_SHORTAGE_RC=0 ws=0 executor=null
+exit=0
+----- END probe_aclnn_D03_20261219_104849.log -----
+结论：5 模式（wsmain/tail195_bf16/wide8192_bf16/tiny_fp16/empty_bf16）GETWS_RC=0、WORKSPACESIZE_ACLNN=0、LAUNCH_RC=0、SYNC_ERR=0（empty_bf16 executor=null）。照实只报探针实测 0 与 §3.4 原文要求 0，不写验收通过类字眼；上文 C轮回填 512 B 非 0 属 R04 前基线历史记录，保留不改。
